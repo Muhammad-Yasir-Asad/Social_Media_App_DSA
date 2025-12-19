@@ -1,0 +1,10 @@
+1|Raheel|raheelab001|raheel@gmail.com|raheel1234|CS2028|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_4a20f719-6e8a-46cf-ad17-de438aaabc79.jpg|
+2|babar|babarazam56|babar@gmail.com|babar1234|BA56|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_12d0cf6b-9d78-46db-8ed3-5006aeca8c9d.jpg|
+3|naruto|uzmaki_naruto|naruto@gmail.com|naruto1234|I will become hokage|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_a293d57e-4d27-45eb-a4eb-122279539819.jpg|
+4|Eren|ErenYager23|eren@gmail.com|eren1234|ErenYager|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_d27db47b-4b6a-4cc5-8ac2-9db6066a1801.jpg|
+5|Huraira|i_m_huraira483|huraira@gmail.com|hhuraira1234|huraira|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_8bac898f-2659-4018-aa36-93efc5287bcc.jpg|
+6|DurFishan|durefishans|durefishans@gmail.com|durefishans1234|dure|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_7cd39b77-a85d-4fe0-8944-88c83a4bf49e.jpg|
+7|shandar|shandarmobiles|shandarmobile@gmail.com|shandarmobile|Yakki on Top|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_eace76d1-b9e4-47cf-a934-57b18dee570d.jpg|
+8|shariq|asthtic_sheri|shariq@gmail.com|shariq1234|be nice|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_aabfed39-e9f7-4136-9899-63cd86036c8c.jpg|
+9|yasirasad|yasirasas|yasirasad341@gmail.com|yasirasad|asdasd|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_333a4efd-7e28-4d7b-8d8f-aac2b164f053.jpg|
+10|zain|zainijaz0657|zain@gmail.com|zain1234|UET CS 28|C:\Users\User\AppData\Roaming\SocialMediaApp\ProfilePictures\profile_37724e11-899e-4c77-8a77-bd6523738e49.jpg|

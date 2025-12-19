@@ -1,0 +1,70 @@
+﻿<Window x:Class="SocialMediaApp.windows.HistoryWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="History"
+        WindowStartupLocation="CenterOwner"
+        Height="720" Width="520"
+        Background="#FAFAFA"
+        ResizeMode="CanResizeWithGrip">
+
+    <Window.Resources>
+        <!-- Card Style -->
+        <Style x:Key="HistoryCardStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="16"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Margin" Value="10,10"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect Color="#15000000" BlurRadius="8" ShadowDepth="3"/>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Undo Button Style -->
+        <Style x:Key="UndoButtonStyle" TargetType="Button">
+            <Setter Property="Background" Value="#0095F6"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Padding" Value="6,4"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" Value="#0077CC"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <!-- Header + Filter -->
+        <StackPanel Orientation="Vertical" Background="White" Margin="0">
+            <TextBlock Text="History" FontSize="22" FontWeight="Bold" Foreground="#262626" Margin="20,10,0,5"/>
+            <StackPanel Orientation="Horizontal" Margin="10,5,10,5">
+                <TextBlock Text="Filter: " VerticalAlignment="Center" FontWeight="Bold" Foreground="#333"/>
+                <ComboBox x:Name="FilterComboBox" Width="120" Margin="6,0,0,0" SelectionChanged="FilterComboBox_SelectionChanged">
+                    <ComboBoxItem Content="All" IsSelected="True"/>
+                    <ComboBoxItem Content="View"/>
+                    <ComboBoxItem Content="Like"/>
+                    <ComboBoxItem Content="Delete"/>
+                </ComboBox>
+            </StackPanel>
+        </StackPanel>
+
+        <!-- Scrollable History -->
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Margin="0,80,0,0">
+            <StackPanel x:Name="HistoryStack" Margin="10"/>
+        </ScrollViewer>
+    </Grid>
+</Window>

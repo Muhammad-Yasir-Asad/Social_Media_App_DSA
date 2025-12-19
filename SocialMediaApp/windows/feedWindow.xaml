@@ -1,0 +1,336 @@
+﻿<Window x:Class="SocialMediaApp.windows.FeedWindow" 
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Feed" Height="720" Width="1200" MinWidth="900" MinHeight="600"
+        Background="White" SizeChanged="Window_SizeChanged">
+    <Window.Resources>
+
+        <!-- Modern Instagram SearchBox -->
+        <Style x:Key="ModernSearchBox" TargetType="Border">
+            <Setter Property="CornerRadius" Value="20"/>
+            <Setter Property="Background" Value="#F1F3F5"/>
+            <Setter Property="Padding" Value="12,8"/>
+        </Style>
+
+        <Style x:Key="ModernTextBox" TargetType="TextBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#444"/>
+            <Setter Property="Margin" Value="8,0,0,0"/>
+        </Style>
+
+        <Style x:Key="ModernComboBox" TargetType="ComboBox">
+            <Setter Property="Foreground" Value="black"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ComboBox">
+                        <Grid>
+                            <ToggleButton Name="ToggleButton"
+                                  Background="White"
+                                  Foreground="Black"
+                                  BorderThickness="0"
+                                  Focusable="False"
+                                  IsChecked="{Binding Path=IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}"
+                                  ClickMode="Press"
+                                  HorizontalContentAlignment="Left"
+                                  Padding="8">
+                                <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" />
+                            </ToggleButton>
+
+                            <Popup Name="Popup"
+                           Placement="Bottom"
+                           IsOpen="{TemplateBinding IsDropDownOpen}"
+                           AllowsTransparency="True"
+                           Focusable="False"
+                           PopupAnimation="Fade">
+                                <Border Background="white" CornerRadius="6" BorderBrush="#444" BorderThickness="1">
+                                    <ScrollViewer Margin="0" SnapsToDevicePixels="True">
+                                        <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </Border>
+                            </Popup>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+
+        <!-- Modern Instagram-like button style -->
+        <Style x:Key="SideNavButton" TargetType="ToggleButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Foreground" Value="Black"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="8,12"/>
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="border" Background="{TemplateBinding Background}" 
+                                CornerRadius="8" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
+                                              VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Background" TargetName="border" Value="#f0f0f0"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="Background" TargetName="border" Value="#f0f0f0"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- PostCard style -->
+        <Style x:Key="PostCardStyle" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12"/>
+
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Background" Value="White"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="RenderTransform">
+                        <Setter.Value>
+                            <TranslateTransform Y="-4"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="260" x:Name="LeftCol" MinWidth="200" MaxWidth="350"/>
+            <ColumnDefinition Width="621*"/>
+            <ColumnDefinition Width="107*"/>
+            <ColumnDefinition Width="320" x:Name="RightCol"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- SIDEBAR -->
+        <Border Grid.Column="0" Background="White" 
+                BorderBrush="#E5E5E5" BorderThickness="0 0 1 0" x:Name="SidebarBorder">
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Logo -->
+                <!-- USER PROFILE TOP SECTION -->
+                <StackPanel Grid.Row="0" Margin="12,25,12,20" HorizontalAlignment="Center">
+
+                    <!-- Circular Profile Picture -->
+                   <Border Width="90" Height="90" CornerRadius="45" Background="#E5E5E5" Margin="0,0,0,10">
+    <Image x:Name="TopProfilePicture" Stretch="UniformToFill">
+        <Image.Clip>
+            <EllipseGeometry Center="45,45" RadiusX="45" RadiusY="45"/>
+        </Image.Clip>
+    </Image>
+</Border>
+
+                    <!-- Username Text -->
+                    <TextBlock x:Name="TopProfileUsername"
+               Text="Username"
+               FontSize="18"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"/>
+                </StackPanel>
+
+
+                <!-- Navigation Buttons -->
+                <StackPanel Grid.Row="1" VerticalAlignment="Top" x:Name="NavPanel">
+                    <!-- HOME -->
+                    <ToggleButton Style="{StaticResource SideNavButton}" Tag="Home" Click="SidebarButton_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="C:\Users\User\Pictures\SocialMediaApp\SocialMediaApp\Assests\home.png" 
+                                   Width="24" Height="24" x:Name="HomeIcon"/>
+                            <TextBlock Text="Home" FontSize="16" Margin="16,0,0,0" 
+                                       VerticalAlignment="Center" x:Name="HomeText"
+                                       Visibility="Visible"/>
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <!-- SEARCH -->
+                    <ToggleButton Style="{StaticResource SideNavButton}" Tag="Search" Click="SidebarButton_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="C:\Users\User\Pictures\SocialMediaApp\SocialMediaApp\Assests\search.png" 
+                                   Width="24" Height="24" x:Name="SearchIcon"/>
+                            <TextBlock FontSize="16" Margin="16,0,0,0" 
+                                       VerticalAlignment="Center" x:Name="SearchText"
+                                       Visibility="Visible" Height="20"><Run Text="Friend"/><LineBreak/><Run/></TextBlock>
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <!-- TRENDING -->
+                    <ToggleButton Style="{StaticResource SideNavButton}" Tag="Trending" Click="SidebarButton_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="C:\Users\User\Pictures\SocialMediaApp\SocialMediaApp\Assests\explore.png" 
+                                   Width="24" Height="24" x:Name="TrendingIcon"/>
+                            <TextBlock Text="Trending" FontSize="16" Margin="16,0,0,0" 
+                                       VerticalAlignment="Center" x:Name="TrendingText"
+                                       Visibility="Visible"/>
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <!-- CREATE -->
+                    <ToggleButton Style="{StaticResource SideNavButton}" Tag="Create" Click="SidebarButton_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="C:\Users\User\Pictures\SocialMediaApp\SocialMediaApp\Assests\plus.png" 
+                                   Width="24" Height="24" x:Name="CreateIcon"/>
+                            <TextBlock Text="Create" FontSize="16" Margin="16,0,0,0" 
+                                       VerticalAlignment="Center" x:Name="CreateText"
+                                       Visibility="Visible"/>
+                        </StackPanel>
+                    </ToggleButton>
+
+                    <ToggleButton Style="{StaticResource SideNavButton}" Tag="Profile" Click="SidebarButton_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <!-- Profile Picture -->
+                            <Border Width="24" Height="24" CornerRadius="12" Background="#E5E5E5">
+                                <Image x:Name="ProfilePicture" Stretch="UniformToFill"/>
+                            </Border>
+                            <TextBlock Text="Profile" FontSize="16" Margin="16,0,0,0" 
+VerticalAlignment="Center" x:Name="Profile"
+Visibility="Visible"/>
+                        </StackPanel>
+                    </ToggleButton>
+                </StackPanel>
+
+                
+
+                <!-- Bottom Section - User Profile -->
+                <StackPanel Grid.Row="2" VerticalAlignment="Bottom" Margin="0,0,0,20">
+                 
+                    <!-- LOGOUT -->
+                    <ToggleButton Style="{StaticResource SideNavButton}" Tag="Logout" Click="Logout_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Image Source="C:\Users\User\Pictures\SocialMediaApp\SocialMediaApp\Assests\logout.png"
+               Width="24" Height="24"/>
+                            <TextBlock Text="Logout" FontSize="16" Margin="16,0,0,0"
+                   VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </ToggleButton>
+
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Feed Column -->
+        <DockPanel Grid.ColumnSpan="3" Margin="152,0,0,0">
+            <!-- Top Bar: Search + Sort -->
+            <StackPanel Orientation="Horizontal" DockPanel.Dock="Top" Margin="12" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <!-- Instagram Style Search Bar -->
+                <Border Style="{StaticResource ModernSearchBox}" Width="320" Height="40">
+                    <StackPanel Orientation="Horizontal">
+                        <Image Source="C:\Users\User\Pictures\SocialMediaApp\SocialMediaApp\Assests\search.png"
+               Width="20" Height="20" VerticalAlignment="Center" />
+                        <TextBox x:Name="SearchBox"
+                 Style="{StaticResource ModernTextBox}"
+                 VerticalContentAlignment="Center"
+                 TextChanged="SearchBox_TextChanged"
+                 Width="250"
+                 Text=""
+                 Tag="Search with Meta AI"
+                 />
+                    </StackPanel>
+                </Border>
+
+                <!-- Modern Instagram ComboBox -->
+                <ComboBox x:Name="SortCombo"
+          Width="160"
+          Style="{StaticResource ModernComboBox}"
+          SelectionChanged="SortCombo_SelectionChanged">
+                    <ComboBoxItem Content="Default (FIFO)" IsSelected="True"/>
+                    <ComboBoxItem Content="Newest"/>
+                    <ComboBoxItem Content="Oldest"/>
+                    <ComboBoxItem Content="MostLiked"/>
+                </ComboBox>
+
+
+            </StackPanel>
+
+            <ScrollViewer VerticalScrollBarVisibility="Hidden" Background="#FAFAFB" Width="546">
+                <StackPanel x:Name="FeedStack" Margin="12"/>
+            </ScrollViewer>
+        </DockPanel>
+
+        <!-- Right friends panel -->
+
+        <Border Grid.Column="3"
+        Background="White"
+        BorderBrush="#E5E5E5"   
+            BorderThickness="1">
+            <StackPanel Grid.Column="3" Background="#ffffff" x:Name="FriendsPanel">
+
+
+                <TextBlock Text="Suggested for you" FontSize="13" FontWeight="Medium" Margin="17"/>
+                <ItemsControl x:Name="FriendsList">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Grid Margin="15">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- Profile Picture -->
+                                <Ellipse Width="40" Height="40">
+                                    <Ellipse.Fill>
+                                        <ImageBrush ImageSource="{Binding ProfilePicturePath}" />
+                                    </Ellipse.Fill>
+                                </Ellipse>
+
+                                <!-- Username + FollowedBy text -->
+                                <StackPanel Grid.Column="1" Margin="10,0" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding UserName}"
+                       FontWeight="Bold"
+                       FontSize="14"/>
+
+                                    <TextBlock Text="Followed by raheel001, zainIjaz and 9 others" 
+                       FontSize="11"
+                       Foreground="#888"
+                       Margin="0,2,0,0"/>
+                                </StackPanel>
+
+                                <!-- Follow Button Text -->
+                                <Button Grid.Column="2"
+                Content="Follow"
+                Foreground="#0095F6"
+                Background="Transparent"
+                BorderThickness="0"
+                FontWeight="Bold"
+                Cursor="Hand"
+                VerticalAlignment="Center"
+                Padding="0"/>
+                            </Grid>
+                        </DataTemplate>
+
+
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+
+            </StackPanel>
+
+        </Border>
+
+
+
+    </Grid>
+</Window> 

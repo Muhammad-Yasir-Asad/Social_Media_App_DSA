@@ -1,0 +1,37 @@
+﻿<Window x:Class="SocialMediaApp.windows.CommentWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        WindowStyle="None" ResizeMode="NoResize"
+        AllowsTransparency="True" Background="Transparent"
+        Width="400" Height="600" WindowStartupLocation="CenterOwner">
+    <Border Background="White" CornerRadius="12" Padding="10" >
+        <DockPanel>
+
+            <!-- Top Bar -->
+            <DockPanel DockPanel.Dock="Top" Height="40" Margin="0,0,0,6">
+                <TextBlock Text="Comments" FontWeight="Bold" FontSize="16" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                <Button Content="✕" Width="30" Height="30" DockPanel.Dock="Right"
+                        Background="Transparent" BorderBrush="Transparent" Cursor="Hand"
+                        Click="CloseButton_Click"/>
+            </DockPanel>
+
+            <!-- Comments ScrollViewer -->
+            <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="CommentsStack" Margin="0,4,0,60"/>
+                <!-- space at bottom for input -->
+            </ScrollViewer>
+
+            <!-- Add Comment Row -->
+            <DockPanel DockPanel.Dock="Bottom" LastChildFill="True" Margin="0,6,0,0">
+                <TextBox x:Name="CommentBox" Height="32" VerticalContentAlignment="Center"
+                         Text="Add a comment..." Foreground="Gray"
+                         GotFocus="CommentBox_GotFocus" LostFocus="CommentBox_LostFocus"
+                         Margin="0,0,6,0"/>
+                <Button Content="Post" Width="50" Height="32" Background="Transparent" BorderBrush="Transparent"
+                        Foreground="Blue" FontWeight="Bold" Cursor="Hand"
+                        Click="PostComment_Click"/>
+            </DockPanel>
+
+        </DockPanel>
+    </Border>
+</Window>

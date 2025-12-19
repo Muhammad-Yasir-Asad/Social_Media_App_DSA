@@ -1,0 +1,39 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>Assests\favicon.ico</ApplicationIcon>
+    <PackageIcon>favicon.ico</PackageIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Assests\logo.png" />
+    <None Remove="Screenshot_2025-11-22_002325-removebg-preview.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Assests\favicon.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assests\favicon.ico" />
+    <Resource Include="Assests\heroImg.png" />
+    <Resource Include="Assests\logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Include="App.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assests\favicon.ico">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+
+</Project>

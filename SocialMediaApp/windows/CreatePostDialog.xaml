@@ -1,0 +1,22 @@
+﻿<Window x:Class="SocialMediaApp.windows.CreatePostDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Create Post" Height="360" Width="560" WindowStartupLocation="CenterOwner">
+    <Grid Margin="12">
+        <StackPanel>
+            <TextBlock Text="Caption" FontWeight="Bold"/>
+            <TextBox x:Name="CaptionBox" Height="80" TextWrapping="Wrap" AcceptsReturn="True"/>
+
+            <TextBlock Text="Media (images/videos)" Margin="0,8,0,0"/>
+            <WrapPanel>
+                <Button Content="Choose Files" Click="ChooseFiles_Click"/>
+                <TextBlock x:Name="FilesLabel" Margin="8,0"/>
+            </WrapPanel>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,12,0,0">
+                <Button Content="Post" Width="90" Click="Post_Click" Margin="6"/>
+                <Button Content="Cancel" Width="90" Click="Cancel_Click" Margin="6"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
